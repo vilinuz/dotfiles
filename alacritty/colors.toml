@@ -1,0 +1,33 @@
+# Neon: bright purple / yellow / blue accents on deep indigo
+
+[colors.primary]
+background = "#14102B"
+foreground = "#E8E6FF"
+
+[colors.cursor]
+text = "#14102B"
+cursor = "#C792FF"
+
+[colors.selection]
+text = "#14102B"
+background = "#FFD84D"
+
+[colors.normal]
+black = "#2A2352"
+red = "#FF5C8A"
+green = "#5CF2B5"
+yellow = "#FFD84D"
+blue = "#5C9DFF"
+magenta = "#C792FF"
+cyan = "#5CE1FF"
+white = "#D4D0F5"
+
+[colors.bright]
+black = "#5C5499"
+red = "#FF85A8"
+green = "#8CFFD0"
+yellow = "#FFE985"
+blue = "#8CC0FF"
+magenta = "#E0B8FF"
+cyan = "#8CF0FF"
+white = "#FFFFFF"
