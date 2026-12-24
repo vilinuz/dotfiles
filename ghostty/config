@@ -1,0 +1,13 @@
+# Ghostty — low-RAM synthwave config (shared by Niri & Hyprland)
+# Shares a single OS process across all windows (huge RAM saver on 4 GB!)
+gtk-single-instance = true
+
+font-family = JetBrainsMono Nerd Font
+font-size = 10
+window-padding-x = 10
+window-padding-y = 10
+window-decoration = false
+background-opacity = 0.85
+
+# Colors managed by ~/.config/hypr/scripts/theme.sh
+config-file = ?theme.conf
