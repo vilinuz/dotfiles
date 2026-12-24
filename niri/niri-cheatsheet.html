@@ -1,0 +1,238 @@
+<title>Niri Keybinds</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: a filter bar over a masonry of keybind groups; keycaps are the visual hero, tinted with the rice's focus-ring gradient */
+:root {
+  --bg: #f6f3fb;
+  --panel: #ffffff;
+  --fg: #1d1530;
+  --muted: #6b6180;
+  --line: #e4ddf0;
+  --accent: #7a4fd6;
+  --accent2: #0f8fb0;
+  --cap: #ffffff;
+  --cap-edge: #cfc5e2;
+  --cap-mod: #efe7ff;
+  --hl: #fff1a8;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, sans-serif;
+  --f-key: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #120a1f; --panel: #1a1130; --fg: #ece6f7; --muted: #a197b8; --line: #2c2146;
+  --accent: #b58cff; --accent2: #6fe3ff; --cap: #241839; --cap-edge: #3a2b5a; --cap-mod: #2f1f52; --hl: #5a4a12;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #120a1f; --panel: #1a1130; --fg: #ece6f7; --muted: #a197b8; --line: #2c2146;
+  --accent: #b58cff; --accent2: #6fe3ff; --cap: #241839; --cap-edge: #3a2b5a; --cap-mod: #2f1f52; --hl: #5a4a12;
+  color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--f-body); }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; margin-bottom: 22px; }
+h1 { font: 800 clamp(30px, 5vw, 46px)/1 var(--f-display); margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+h1 span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { color: var(--muted); margin: 8px 0 0; max-width: 60ch; }
+.sub code { font-family: var(--f-key); font-size: 13px; }
+
+.tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#q { font: 15px var(--f-body); color: var(--fg); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; padding: 9px 12px; width: min(320px, 100%); }
+#q:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.count { color: var(--muted); font: 500 12px var(--f-key); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+.legend > div { display: flex; align-items: center; gap: 6px; }
+
+.grid { columns: 3 340px; column-gap: 18px; }
+section { break-inside: avoid; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px 10px; margin: 0 0 18px; }
+h2 { font: 600 13px var(--f-display); text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent); margin: 0 0 8px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 6px 0; border-top: 1px dashed var(--line); }
+.row:first-of-type { border-top: 0; }
+.desc { min-width: 0; }
+.desc small { display: block; color: var(--muted); font-size: 12px; }
+.keys { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; align-items: center; }
+.alt { color: var(--muted); font-size: 11px; padding: 0 2px; }
+kbd { font: 700 12px/1 var(--f-key); background: var(--cap); border: 1px solid var(--cap-edge); border-bottom-width: 3px;
+  border-radius: 5px; padding: 5px 7px 4px; min-width: 1.6em; text-align: center; white-space: nowrap; }
+kbd.m { background: var(--cap-mod); color: var(--accent); }
+mark { background: var(--hl); color: inherit; border-radius: 2px; }
+.empty { color: var(--muted); padding: 24px 0; }
+
+.model { margin: 0 0 22px; overflow-x: auto; }
+.model svg { display: block; min-width: 560px; width: 100%; max-width: 820px; height: auto; }
+.model text { font-family: var(--f-key); font-size: 11px; fill: var(--muted); }
+.model .lab { fill: var(--fg); font-weight: 700; }
+footer { color: var(--muted); font-size: 13px; margin-top: 8px; }
+footer code { font-family: var(--f-key); font-size: 12px; }
+@media (max-width: 480px) { .row { grid-template-columns: 1fr; gap: 4px; } .keys { justify-content: flex-start; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>niri <span>keybinds</span></h1>
+      <p class="sub">Every binding from <code>~/.config/niri/config.kdl</code>. <strong>Mod</strong> is Super. Windows live in columns on an endless horizontal strip, and workspaces stack vertically.</p>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Filter: e.g. workspace, screenshot, Ctrl" aria-label="Filter keybinds">
+      <span class="count" id="count"></span>
+    </div>
+  </header>
+
+  <div class="legend">
+    <div><kbd class="m">Mod</kbd> Super key</div>
+    <div><kbd>H</kbd><span class="alt">/</span><kbd>←</kbd> Vim keys and arrows do the same thing</div>
+    <div>Add <kbd class="m">Ctrl</kbd> to move instead of focus, <kbd class="m">Shift</kbd> for monitors</div>
+  </div>
+
+  <div class="model" aria-hidden="true">
+    <svg viewBox="0 0 820 150">
+      <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#b58cff"/><stop offset="1" stop-color="#6fe3ff"/></linearGradient></defs>
+      <rect x="150" y="18" width="520" height="104" rx="10" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="160" y="140">screen</text>
+      <rect x="20" y="30" width="110" height="80" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+      <rect x="170" y="30" width="150" height="80" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+      <rect x="340" y="30" width="190" height="37" rx="6" fill="var(--panel)" stroke="url(#g)" stroke-width="2.5"/>
+      <rect x="340" y="73" width="190" height="37" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+      <rect x="550" y="30" width="110" height="80" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+      <rect x="690" y="30" width="110" height="80" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+      <text class="lab" x="395" y="53">focused</text>
+      <text x="364" y="96">same column</text>
+      <text x="38" y="74">off-screen</text>
+      <text x="708" y="74">off-screen</text>
+      <text x="150" y="12">◀ Mod+H                       columns scroll sideways                       Mod+L ▶</text>
+      <text x="540" y="140">Mod+J/K: down/up in column → next workspace</text>
+    </svg>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <footer>Press <kbd class="m">Mod</kbd> <kbd>Shift</kbd> <kbd>/</kbd> in niri for the built-in overlay. Column width presets cycle through ⅓ → ½ → ⅔ → full.</footer>
+</div>
+
+<script>
+const MODS = new Set(["Mod","Ctrl","Shift","Alt","Super"]);
+// Each key: array of alternatives; each alternative is "A+B+C".
+const DATA = [
+  ["Apps & menus", [
+    ["Terminal (kitty)", ["Mod+Return","Mod+T"]],
+    ["App launcher (fuzzel)", ["Mod+D","Mod+Space"]],
+    ["File manager (Dolphin)", ["Mod+E"]],
+    ["Browser (Brave)", ["Mod+B"]],
+    ["Clipboard history", ["Mod+Shift+V"], "cliphist in fuzzel"],
+    ["Pick wallpaper", ["Mod+Shift+W"]],
+    ["Random wallpaper", ["Mod+Ctrl+W"]],
+    ["Notification center", ["Mod+N"], "swaync"],
+    ["Do not disturb", ["Mod+Shift+N"]],
+    ["Power menu", ["Mod+X"], "lock, suspend, log out, reboot, shut down"],
+    ["Reload Waybar", ["Mod+Shift+B"]],
+    ["Lock screen (hyprlock)", ["Super+Alt+L"]],
+    ["Hotkey overlay", ["Mod+Shift+/"]],
+  ]],
+  ["Focus", [
+    ["Column left / right", ["Mod+H","Mod+←"], null, ["Mod+L","Mod+→"]],
+    ["Window down, or next workspace", ["Mod+J"], "arrow key stays inside the column"],
+    ["Window up, or previous workspace", ["Mod+K"]],
+    ["Window down / up (column only)", ["Mod+↓"], null, ["Mod+↑"]],
+    ["First / last column", ["Mod+Home"], null, ["Mod+End"]],
+    ["Overview", ["Mod+O","Mod+Tab"]],
+    ["Close window", ["Mod+Q"]],
+  ]],
+  ["Move windows", [
+    ["Column left / right", ["Mod+Ctrl+H","Mod+Ctrl+←"], null, ["Mod+Ctrl+L","Mod+Ctrl+→"]],
+    ["Window down, or to next workspace", ["Mod+Ctrl+J"]],
+    ["Window up, or to previous workspace", ["Mod+Ctrl+K"]],
+    ["Window down / up (column only)", ["Mod+Ctrl+↓"], null, ["Mod+Ctrl+↑"]],
+    ["Column to first / last", ["Mod+Ctrl+Home"], null, ["Mod+Ctrl+End"]],
+  ]],
+  ["Columns & tabs", [
+    ["Pull window in / push out, left", ["Mod+["]],
+    ["Pull window in / push out, right", ["Mod+]"]],
+    ["Consume window into column", ["Mod+,"]],
+    ["Expel window from column", ["Mod+."]],
+    ["Tabbed column on / off", ["Mod+W"]],
+    ["Center column", ["Mod+C"]],
+    ["Center all visible columns", ["Mod+Ctrl+C"]],
+  ]],
+  ["Size & layout", [
+    ["Next / previous width preset", ["Mod+R"], "⅓ · ½ · ⅔ · full", ["Mod+Shift+R"]],
+    ["Width −10% / +10%", ["Mod+-"], null, ["Mod+="]],
+    ["Height −10% / +10%", ["Mod+Shift+-"], null, ["Mod+Shift+="]],
+    ["Cycle height preset", ["Mod+Ctrl+Shift+R"]],
+    ["Reset height", ["Mod+Ctrl+R"]],
+    ["Maximize column", ["Mod+F"]],
+    ["Expand to free width", ["Mod+Ctrl+F"]],
+    ["Maximize window to edges", ["Mod+M"]],
+    ["Fullscreen", ["Mod+Shift+F"]],
+    ["Float / tile window", ["Mod+V"]],
+    ["Switch focus floating ↔ tiling", ["Mod+Ctrl+V"]],
+  ]],
+  ["Workspaces", [
+    ["Go to workspace 1–9", ["Mod+1…9"]],
+    ["Send column to workspace 1–9", ["Mod+Ctrl+1…9"]],
+    ["Next / previous workspace", ["Mod+U","Mod+PgDn"], null, ["Mod+I","Mod+PgUp"]],
+    ["Send column down / up", ["Mod+Ctrl+U","Mod+Ctrl+PgDn"], null, ["Mod+Ctrl+I","Mod+Ctrl+PgUp"]],
+    ["Reorder workspace down / up", ["Mod+Shift+U","Mod+Shift+PgDn"], null, ["Mod+Shift+I","Mod+Shift+PgUp"]],
+  ]],
+  ["Monitors", [
+    ["Focus monitor", ["Mod+Shift+H J K L","Mod+Shift+Arrows"]],
+    ["Send column to monitor", ["Mod+Shift+Ctrl+H J K L","Mod+Shift+Ctrl+Arrows"]],
+    ["Turn monitors off", ["Mod+Shift+P"]],
+  ]],
+  ["Mouse wheel", [
+    ["Workspace down / up", ["Mod+Wheel ↓"], null, ["Mod+Wheel ↑"]],
+    ["Send column to workspace", ["Mod+Ctrl+Wheel ↓/↑"]],
+    ["Columns right / left", ["Mod+Shift+Wheel ↓/↑","Mod+Wheel ←/→"]],
+    ["Move column right / left", ["Mod+Ctrl+Shift+Wheel ↓/↑","Mod+Ctrl+Wheel ←/→"]],
+  ]],
+  ["Screenshots", [
+    ["Region (interactive)", ["Print"]],
+    ["Whole screen", ["Ctrl+Print"]],
+    ["Focused window", ["Alt+Print"]],
+    ["Region + annotate in satty", ["Mod+Shift+S"], "saved to ~/Pictures/Screenshots, copied"],
+  ]],
+  ["Media & hardware", [
+    ["Volume up / down (5%)", ["Vol+"], "works on lock screen", ["Vol−"]],
+    ["Mute speaker / mic", ["Mute"], null, ["MicMute"]],
+    ["Play-pause / stop", ["Play"], null, ["Stop"]],
+    ["Previous / next track", ["Prev"], null, ["Next"]],
+    ["Brightness up / down (5%)", ["Bright+"], null, ["Bright−"]],
+  ]],
+  ["Session", [
+    ["Toggle shortcut inhibit", ["Mod+Esc"], "for VMs and remote desktops"],
+    ["Quit niri", ["Mod+Shift+E","Ctrl+Alt+Del"]],
+  ]],
+];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hi = (s, q) => {
+  const e = esc(s); if (!q) return e;
+  const i = s.toLowerCase().indexOf(q); if (i < 0) return e;
+  return esc(s.slice(0,i)) + "<mark>" + esc(s.slice(i, i+q.length)) + "</mark>" + esc(s.slice(i+q.length));
+};
+const combo = c => c.split("+").map(k => `<kbd${MODS.has(k) ? ' class="m"' : ""}>${esc(k)}</kbd>`).join("");
+const alts = list => list.map(combo).join('<span class="alt">or</span>');
+
+function render(q) {
+  q = q.trim().toLowerCase();
+  let n = 0, html = "";
+  for (const [title, rows] of DATA) {
+    const match = rows.filter(([d, k, note, k2]) => !q ||
+      [title, d, note || "", ...k, ...(k2 || [])].join(" ").toLowerCase().includes(q));
+    if (!match.length) continue;
+    n += match.length;
+    html += `<section><h2>${esc(title)}</h2>` + match.map(([d, k, note, k2]) =>
+      `<div class="row"><div class="desc">${hi(d, q)}${note ? `<small>${hi(note, q)}</small>` : ""}</div>` +
+      `<div class="keys">${alts(k)}${k2 ? '<span class="alt">/</span>' + alts(k2) : ""}</div></div>`).join("") + `</section>`;
+  }
+  document.getElementById("grid").innerHTML = html || `<p class="empty">No binding matches “${esc(q)}”. Try a key name like Shift or a word like column.</p>`;
+  document.getElementById("count").textContent = `${n} BINDINGS`;
+}
+const input = document.getElementById("q");
+input.addEventListener("input", () => render(input.value));
+render(input.value);
+</script>
